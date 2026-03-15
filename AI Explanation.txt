@@ -1,0 +1,18 @@
+I used Claude Sonnet 4.6 to generate the ai_polymorphism.cc code. I gave the following prompt "Can you generate a code example of polymorphism in C++"
+
+The code starts with including the necessary libraries for the code.
+
+It then defines an abstract base class called Shape. An abstract base class means the base class is purely virtual which is done by declaring all functions 
+as virtual. It makes all the functions public and then defines them. The first two functions are constant functions that return doubles for area and
+perimeters of the shapes. This means that the functions do not change any member variables of the object and they both return double values.
+The next function is called describe and returns void, this means it does not return anything. This function does have an implementation
+written which calls the other functions of name, area and perimeter and prints out the values using cout over print. This is probably
+due to the majority of the code the llm was trained on using the old cout style over the new C++23 print. The next function is the name
+function which returns a std::string. The final part of the shape class is telling the compiler to create the default destructor. It does
+this so the destructor can be marked virtual which avoids any issues when deleting objects of the derived class and makes sure that the
+object of the base class also gets delted. It is intertesting that the llm decides to default the destructor but not any of the other rule 
+of 5 members or the constructor.
+
+Next the first derived class gets defined called circle. It has public access to the base class meaning it can see all public and protected member
+variables or functions in the base class.
+
