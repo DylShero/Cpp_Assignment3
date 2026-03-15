@@ -13,7 +13,7 @@
 
 int main()
 {
-	std::vector<Trade *> trades;
+	std::vector<Trade const *> trades; //Had to change this to const to allow it to work with portfolio_payout and portfolio_profit.
 
 	// Add some trades
 	trades.push_back(new Forward {6.0});

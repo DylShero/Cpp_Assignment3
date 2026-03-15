@@ -29,13 +29,13 @@ public:
 
 	//Deleting default copy assignment operator
 
-	Trade& Trade::operator=(const Trade &old) = delete;
+	Trade& operator=(const Trade &old) = delete;
 
 	//Default move constructor of trade class
 	Trade(Trade&& obj) = default;
 
 	//Deleting default move assignment operator
-	Trade & Trade::operator=(Trade && rhs) = delete;
+	Trade & operator=(Trade && rhs) = delete;
 
 	/**
 	 * @brief Default construtor for Trade class
@@ -63,11 +63,13 @@ public:
 
 	// TODO:
 	// (3) declare payoff as a pure virtual constant member function
-	// (4) Grant access to private member of this class to any non-member functions that need it
 
 	double virtual payoff(double St) const = 0;
 
-	double getCost() const {return cost};
+	// (4) Grant access to private member of this class to any non-member functions that need it
+
+	//friend double portfolio_payoff(std::vector<Trade const *> const & trades, double const S_T);
+    friend double portfolio_profit(std::vector<Trade const *> const & trades, double const S_T); //To allow function to access private cost variable.
 
 private:
 	double const cost;	///< Holds the premium, or cost paid to enter the trade
@@ -99,7 +101,7 @@ class Forward : public Trade {
 class Call : public Trade {
 	public:
 		Call() = delete;
-		Call(double k) : strike{k} {}
+		Call(double k, double c) : Trade(c) , strike{k} {}
 
 		double payoff(double St) const override final {
 			if(St > strike){
