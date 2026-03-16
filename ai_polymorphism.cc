@@ -67,10 +67,11 @@ int main() {
 
     return 0;
 }
-```
+/*```
 
 **Output:**
 ```
 Shape: Circle    | Area: 78.5398 | Perimeter: 31.4159
 Shape: Rectangle | Area: 24      | Perimeter: 20
-Shape: Triangle  | Area: 6       | Perimeter: 12
+Shape: Triangle  | Area: 6       | Perimeter: 12*/
+

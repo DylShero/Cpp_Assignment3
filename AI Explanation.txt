@@ -14,5 +14,23 @@ object of the base class also gets delted. It is intertesting that the llm decid
 of 5 members or the constructor.
 
 Next the first derived class gets defined called circle. It has public access to the base class meaning it can see all public and protected member
-variables or functions in the base class.
+variables or functions in the base class. It first defines a member variables which is a double called radius. As this is put in a class without any
+access specifier defined it will be private by default. It then defines a custom constructor using member initialisation lists which takes an input
+double for radius. The three functions name, area and perimeter are then overwritten for the shape class. All three use the override keyword which 
+gets the compiler to check there is a matching function in the base class. This works as a safeguard to make sure you are overwriting an existing function
+and did not misspell and the compiler thinks it is a completely new function.
+
+Then there are two more derived classes written called rectangle and triangle. They are formatted very similarly to the circle derived class. The main 
+difference being they have two and three member variables respectively.
+
+Next there is a non-member function called printShapeInfo which gets passed in a const reference to a shape object. It then calls the describe method 
+on this shape object. This allows any derived class object to be passed in to this function and it will call the base class function of describe but
+the describe method will call the derived class version of name, area and perimeter. This allows you to only write one function and get a different
+output depending on the derived class object passed in. It is an advantage of polymorphism.
+
+Finally there is the main function which creates a vector of unique_ptrs to shape objects. A unique_ptr is a type of smart pointer that dynamically
+allocates the memory for the given object is it pointing at. It is the only pointer allowed to be pointing at that given object. There is then three
+objects added to the vector, one of each type of derived class. It uses the make_unique which works similarly to using new circle(5.0) but is safer 
+and works well with unique_ptrs. Then a for loop calls the describe method for each object using auto type detection and ranges to loop through each
+object in the vector. Then in comments the llm gave the expected output of this code. When I ran the code the output did match the expected output.
 
